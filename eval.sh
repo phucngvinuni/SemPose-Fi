@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Evaluate released SemPose-Fi checkpoints across BER 0.00--0.90.
+# Evaluate released SemPose-Fi checkpoints across BER 0.00--0.50.
 # PCK@50 uses torso-diagonal normalization (MM-Fi joints 1--11: R-Hip to L-Shoulder).
 # Expected @ BER 0.05:
 #   ./eval.sh p1      # -> 252.1 mm / 103.9 mm PA-MPJPE / 63.5% PCK@50

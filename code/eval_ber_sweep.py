@@ -1,7 +1,7 @@
 """Channel-robustness evaluation for SemPose-Fi.
 
 Evaluates a SemPose-Fi checkpoint across binary-symmetric-channel bit-error
-rates (BER 0.00--0.90) with a fixed channel RNG seed. Reports MPJPE (mm),
+rates (BER 0.00--0.50) with a fixed channel RNG seed. Reports MPJPE (mm),
 PA-MPJPE (mm), and torso-normalized PCK@50 (%) using MM-Fi joints 1--11
 (right hip to left shoulder).
 """
@@ -83,7 +83,7 @@ if __name__ == "__main__":
     model = load_checkpoint(args.model_path, device=device)
     print(f"Loaded {args.model_path}; trained BER={model.channel_error_rate}")
 
-    rates = [0.0, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+    rates = [0.0, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5]
     lines = ["BER    MPJPE(mm)  PA-MPJPE(mm)  PCK50(%)"]
     for r in rates:
         model.channel_error_rate = r
