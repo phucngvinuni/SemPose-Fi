@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+eval_*.txt
+logs/
+.git/
+.DS_Store
