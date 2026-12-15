@@ -2,9 +2,10 @@
 
 [![Conference](https://img.shields.io/badge/IEEE%20INFOCOM-2027-blue.svg)](https://phucngvinuni.github.io/SemPose-Fi/)
 [![Project Page](https://img.shields.io/badge/Project-Page-green.svg)](https://phucngvinuni.github.io/SemPose-Fi/)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.22460-b31b1b.svg)](https://arxiv.org/abs/2612.22460)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Official code and pretrained checkpoints for **SemPose-Fi: Label-Free Cross-Environment Wi-Fi Pose Estimation via Semantic CSI Transmission** (IEEE INFOCOM 2027), by *Phuc Hong Nguyen, Toan Gian, and Van-Dinh Nguyen*.
+Official code and pretrained checkpoints for **SemPose-Fi: Label-Free Cross-Environment Wi-Fi Pose Estimation via Semantic CSI Transmission** (accepted at IEEE INFOCOM 2027), by *Phuc Hong Nguyen, Toan Gian, and Van-Dinh Nguyen*.
 
 <p align="center">
   <img src="assets/architecture.png" alt="SemPose-Fi architecture" width="96%">
@@ -14,7 +15,7 @@ Official code and pretrained checkpoints for **SemPose-Fi: Label-Free Cross-Envi
 
 - **Dual-VQ Semantic Disentanglement:** Separates transferable pose semantics ($\mathcal{C}_s$) from site-specific propagation ($\mathcal{C}_e$), transmitting only compact semantic codeword indices while keeping raw CSI and $\mathcal{C}_e$ on-device.
 - **Label-Free Test-Time Adaptation (TTVQ-A):** Adapts the edge encoder, CSI reconstructor, and dual codebooks on unlabeled target-site CSI with zero target pose annotations or calibration hardware while keeping the server-side pose head frozen.
-- **Lightweight & Communication-Efficient:** **0.49M** parameters (**146 fps** local inference on a Raspberry Pi 4), **212×** measured over-the-wire payload reduction (`193 B/frame` vs. `41 KB` raw CSI; `419×` theoretical bit-packed), validated over a **24.6 km** WAN link (**10 fps**, `0.36 ms` server compute), with channel robustness for `BER ≤ 0.2` and graceful fallback at `BER = 0.5`.
+- **Lightweight & Communication-Efficient:** **0.49M** parameters (**146 fps** local inference on a Raspberry Pi 4), **~213×** measured over-the-wire payload reduction (`193 B/frame` vs. `41 KB` raw CSI; `419×` theoretical bit-packed), validated over a **24.6 km** WAN link (**10 fps**, `0.36 ms` server compute), with channel robustness for `BER ≤ 0.2` and graceful fallback at `BER = 0.5`.
 
 ---
 
@@ -22,7 +23,7 @@ Official code and pretrained checkpoints for **SemPose-Fi: Label-Free Cross-Envi
 
 All PCK@50 values use torso-diagonal normalization (MM-Fi joints 1–11: right hip to left shoulder).
 
-### Paper Benchmark (Table I — 3-Seed Mean ± Std)
+### Paper Benchmark ([Table I](https://arxiv.org/html/2612.22460v1#S6.T1) — 3-Seed Mean ± Std)
 
 | Protocol | Source MPJPE (mm) ↓ | Source PCK@50 (%) ↑ | Adapted MPJPE (mm) ↓ | Adapted PCK@50 (%) ↑ |
 |---|---:|---:|---:|---:|
@@ -118,13 +119,17 @@ requirements.txt
 
 ## Citation
 
-If you find this code or our paper useful in your research, please cite:
+If you find this code or our paper useful in your research, please cite the [arXiv preprint](https://arxiv.org/abs/2612.22460):
 
 ```bibtex
-@inproceedings{nguyen2027semposefi,
+@misc{nguyen2026semposefi,
   author    = {Nguyen, Phuc Hong and Gian, Toan and Nguyen, Van-Dinh},
   title     = {{SemPose-Fi}: Label-Free Cross-Environment {Wi-Fi} Pose Estimation via Semantic {CSI} Transmission},
-  booktitle = {IEEE Conference on Computer Communications (INFOCOM)},
-  year      = {2027}
+  year          = {2026},
+  eprint        = {2612.22460},
+  archivePrefix = {arXiv},
+  primaryClass  = {eess.SP},
+  url           = {https://arxiv.org/abs/2612.22460},
+  note          = {Accepted at IEEE INFOCOM 2027}
 }
 ```
